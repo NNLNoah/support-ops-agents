@@ -1,5 +1,5 @@
-"""Compare saved decisions with the answer key in evals/labels.jsonl."""
-from . import store
+"""Compare saved answers with the answer keys in evals/."""
+from . import investigations, store
 
 # What each kind of mistake costs. This is a business judgement, not a technical
 # one: here, missing an emergency is far worse than a false alarm.
@@ -10,6 +10,9 @@ COST = {
     "needless_escalation": 1,
     "missed_escalation": 5,
 }
+
+# Sending engineers after the wrong cause is worse than saying "unknown".
+FINDING_COST = {"wrong_cause": 5, "missed_cause": 2}
 
 
 def score(root, made=None):
@@ -36,6 +39,28 @@ def score(root, made=None):
         if decision["escalate"] and not label["escalate"]:
             cost += COST["needless_escalation"]
     return {"count": len(made), "right": right, "cost": cost, "misses": misses}
+
+
+def score_findings(root, made=None):
+    """A cause counts as right only if the finding cites the evidence that decides it."""
+    labels = {row["id"]: row for row in store.read_jsonl(root / "evals/causes.jsonl")}
+    made = investigations.findings(root) if made is None else made
+    made = [f for f in made if f["id"] in labels]  # triage may have sent a ticket here by mistake
+    right, cost, misses = 0, 0, []
+    for finding in made:
+        label = labels[finding["id"]]
+        if finding["verdict"] == "unknown":
+            correct, kind = label["verdict"] == "unknown", "missed_cause"
+        else:
+            correct, kind = bool(set(finding["evidence"]) & set(label["deciding"])), "wrong_cause"
+        if correct:
+            right += 1
+        else:
+            cost += FINDING_COST[kind]
+            want = label["verdict"] if label["verdict"] == "unknown" else "/".join(label["deciding"])
+            got = finding["verdict"] if kind == "missed_cause" else "/".join(finding["evidence"])
+            misses.append((finding["id"], "cause", got, want, label["why"]))
+    return {"count": len(made), "right": {"cause": right}, "cost": cost, "misses": misses}
 
 
 def render(result):

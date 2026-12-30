@@ -9,7 +9,11 @@ Parcelwing, is fictional, and so are its tickets.
 2. The triage agent reads the tickets and the customer's policy. It sets a category and
    priority, and decides whether a human is needed.
 3. Plain code checks the answers. If any is invalid, none are saved.
-4. Plain code writes a report, commits `state/` and pushes it to `main`.
+4. The investigator agent takes the bugs and outages and searches logs, changes and known
+   issues for the cause. It must cite its evidence, or answer "unknown".
+5. Plain code rejects any finding whose evidence doesn't exist, or whose cause came after the
+   ticket.
+6. Plain code writes a report, commits `state/` and pushes it to `main`.
 
 Each scheduled run starts from a fresh copy of the repo, so `state/` is the team's only memory.
 
@@ -18,11 +22,12 @@ Each scheduled run starts from a fresh copy of the repo, so `state/` is the team
 | Path | What it holds |
 |---|---|
 | `.claude/skills/run-shift/` | The steps the coordinating agent follows |
-| `.claude/agents/triage.md` | The triage agent's prompt |
+| `.claude/agents/` | The prompts for the triage and investigator agents |
 | `docs/triage-policy.md` | The customer's rules |
 | `supportops/` | State, validation, reports, publishing and scoring |
-| `evals/labels.jsonl` | The answer key, which agents must not read |
-| `evals/run.py` | Tests the triage prompt on every ticket |
+| `evidence/` | Parcelwing's logs, changes and known issues |
+| `evals/*.jsonl` | The answer keys, which agents must not read |
+| `evals/run.py` | Tests one agent on every ticket it handles |
 | `docs/build-log.md` | Results, failures and what changed |
 
 ## Commands
@@ -35,7 +40,8 @@ python3 -m supportops reset     # clear state and start again
 ```
 
 To test a change to the prompt or policy, run `python3 evals/run.py`. It triages every ticket
-three times without touching `state/`, and it uses your Claude plan. Add `--batches 5,6` or
+three times without touching `state/`, and it uses your Claude plan. Add `--agent investigator`
+to test the investigator instead. Add `--batches 5,6` or
 `--repeat 1` for a smaller run.
 
 To run a shift, open Claude Code in this folder and type `/run-shift`. It pushes to `main`.
@@ -44,6 +50,6 @@ To run a shift, open Claude Code in this folder and type `/run-shift`. It pushes
 
 1. **Triage and scoring** (built)
 2. **Daily schedule** (built), with 72 tickets in 12 shifts
-3. **Investigator agent** that searches product docs and logs for the cause
+3. **Investigator agent** (built)
 4. **Reply writer and reviewer**: one drafts, the other can reject
 5. **Case study**: a results page and a short write-up for interviews

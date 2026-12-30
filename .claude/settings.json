@@ -3,11 +3,14 @@
     "allow": [
       "Bash(python3 -m supportops start)",
       "Bash(python3 -m supportops record state/incoming.json)",
+      "Bash(python3 -m supportops queue)",
+      "Bash(python3 -m supportops record-findings state/findings-incoming.json)",
       "Bash(python3 -m supportops report)",
       "Bash(python3 -m supportops publish)",
       "Bash(python3 -m supportops status)",
-      "Edit(/state/incoming.json)"
+      "Edit(/state/incoming.json)",
+      "Edit(/state/findings-incoming.json)"
     ],
-    "deny": ["Read(/evals/labels.jsonl)"]
+    "deny": ["Read(/evals/labels.jsonl)", "Read(/evals/causes.jsonl)"]
   }
 }

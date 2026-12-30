@@ -35,3 +35,24 @@ escalation 216/216. All three misses are T044, a question about invoice settings
 **What it means.** With clear rules, triage is close to its ceiling on this set. More tickets
 of this kind won't show much. The next stages, finding causes and writing replies, are harder
 to get right and to score.
+
+## Stage 3: investigator
+
+**Design.** Bugs and outages go to a second agent, which searches about 1,060 log lines, 26
+changes and 7 known issues. Four of the 28 cases have no findable cause, and several have false
+leads: an issue that was already fixed, a release to another cluster, a change made after the ticket.
+
+**Guardrails in plain code.** Agents only see evidence up to the day of the shift. A finding is
+rejected if it cites an ID that doesn't exist, or if the cause came after the ticket arrived.
+
+**A rule that was too strict.** At first all cited evidence had to come before the ticket.
+That rejected a correct answer for T019, which also cited the later repair. Now only the first
+ID, the cause, has to come first.
+
+**Result.** 28 cases, two runs each: 56/56, including all four unknowns in both runs. A two-shift
+rehearsal of the full flow, against a throwaway repo, also scored perfectly.
+
+**Limits.** The logs are cleaner than real ones: each cause is stated in one place, in plain
+words, and the causes were written along with the tickets. A perfect score means the eval can't
+show improvement. Harder evidence would be missing logs, vague messages and two causes at once.
+Scoring checks which evidence is cited, not whether the explanation or next step is good.

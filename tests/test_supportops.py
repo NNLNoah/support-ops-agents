@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from supportops import publish, scoring, store
+from supportops import investigations, publish, scoring, store
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -14,7 +14,7 @@ class SupportOpsTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root)
-        for folder in ("data", "evals"):
+        for folder in ("data", "evals", "evidence"):
             shutil.copytree(REPO / folder, self.root / folder)
         shutil.copy(REPO / ".gitignore", self.root)
         self.labels = {r["id"]: r for r in store.read_jsonl(self.root / "evals/labels.jsonl")}
@@ -72,6 +72,44 @@ class SupportOpsTest(unittest.TestCase):
         tickets = store.start_shift(self.root)["tickets"]
         self.record(self.answers(tickets, reason="a | b\nc"))
         self.assertIn("a \\| b c", (self.root / store.write_report(self.root)).read_text())
+
+    def finding(self, name, **changes):
+        return {"id": name, "verdict": "found", "cause": "x", "evidence": ["CHG-01"], "next_step": "y", **changes}
+
+    def test_queue_holds_only_bugs_and_outages_and_hides_the_future(self):
+        self.record(self.answers(store.start_shift(self.root)["tickets"]))
+        self.assertEqual(investigations.queue(self.root), ["T001", "T002"])
+        for name in ("logs", "changes"):
+            rows = store.read_jsonl(self.root / f"state/evidence/{name}.jsonl")
+            self.assertTrue(rows)
+            self.assertLessEqual(max(r["time"] for r in rows), "2026-11-02 23:59")
+
+    def test_findings_with_invented_late_or_missing_evidence_are_rejected(self):
+        self.record(self.answers(store.start_shift(self.root)["tickets"]))
+        path = self.root / "f.json"
+        late = next(r["id"] for r in store.read_jsonl(self.root / "evidence/changes.jsonl")
+                    if r["time"] > "2026-11-03")
+        for evidence in (["LOG-9999"], [late], []):
+            path.write_text(json.dumps([self.finding("T002", evidence=evidence)]))
+            with self.assertRaises(store.StateError):
+                investigations.record(self.root, path)
+        path.write_text(json.dumps([self.finding("T002", evidence=["CHG-01", late])]))  # a later repair is fine
+        investigations.record(self.root, path)
+        self.assertEqual(investigations.queue(self.root), ["T001"])  # retried until it has a finding
+
+    def test_answer_key_for_causes_could_be_submitted(self):
+        cases = store.tickets(self.root)
+        check = investigations.checker(self.root, cases)
+        for row in store.read_jsonl(self.root / "evals/causes.jsonl"):
+            for evidence in row["deciding"] or [None]:
+                check(self.finding(row["id"], verdict=row["verdict"], evidence=[evidence] if evidence else []),
+                      {row["id"]})
+
+    def test_wrong_cause_costs_more_than_unknown(self):
+        wrong = scoring.score_findings(self.root, [self.finding("T002")])
+        unknown = scoring.score_findings(self.root, [self.finding("T002", verdict="unknown", evidence=[])])
+        self.assertGreater(wrong["cost"], unknown["cost"])
+        self.assertGreater(unknown["cost"], 0)
 
     def test_publish_pushes_state_only_and_refuses_when_behind(self):
         def git(*args, cwd=self.root):

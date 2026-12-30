@@ -1,0 +1,28 @@
+{"id": "T001", "verdict": "found", "deciding": ["LOG-0003", "KI-04"], "why": "The uploaded logo is too small and gets enlarged."}
+{"id": "T002", "verdict": "found", "deciding": ["CHG-06"], "why": "The connection limit for enterprise accounts was lowered at 08:04."}
+{"id": "T008", "verdict": "found", "deciding": ["CHG-03"], "why": "Canada now needs 10-digit customs codes; this shop sends 6 digits."}
+{"id": "T009", "verdict": "found", "deciding": ["KI-02"], "why": "Exports stop after 30 seconds."}
+{"id": "T015", "verdict": "found", "deciding": ["CHG-04", "LOG-0110"], "why": "The nightly clean-up paused tracking for this account."}
+{"id": "T019", "verdict": "found", "deciding": ["CHG-11"], "why": "Renderer 4.2 went out to eu-b without its template files."}
+{"id": "T020", "verdict": "found", "deciding": ["KI-05"], "why": "Known typo."}
+{"id": "T023", "verdict": "found", "deciding": ["CHG-08"], "why": "Dashboard 9.8 broke the void button."}
+{"id": "T024", "verdict": "found", "deciding": ["LOG-0342"], "why": "The customer entered a wrong postcode for Leeds."}
+{"id": "T025", "verdict": "found", "deciding": ["LOG-0391"], "why": "The account's UPS login expired. The UPS timeout change is a false lead."}
+{"id": "T027", "verdict": "found", "deciding": ["LOG-0475", "LOG-0478"], "why": "The main label database failed and the standby took over."}
+{"id": "T031", "verdict": "found", "deciding": ["CHG-16"], "why": "The account's tracking data moved to a shard it has no permission to read."}
+{"id": "T032", "verdict": "found", "deciding": ["CHG-14"], "why": "Germany now needs a recipient phone number, which only the dashboard fills in."}
+{"id": "T033", "verdict": "found", "deciding": ["LOG-0558"], "why": "The shop platform delivered the order twice."}
+{"id": "T034", "verdict": "unknown", "deciding": [], "why": "No evidence. The orders table change went out after the ticket arrived."}
+{"id": "T041", "verdict": "found", "deciding": ["LOG-0624"], "why": "A failed payment put the account on hold, which blocks voids."}
+{"id": "T043", "verdict": "found", "deciding": ["LOG-0621", "LOG-0695"], "why": "The tracking worker stopped because its disk was full."}
+{"id": "T046", "verdict": "unknown", "deciding": [], "why": "Logs show only the symptom. The billing change that morning is unrelated."}
+{"id": "T048", "verdict": "unknown", "deciding": [], "why": "KI-07 looks right but was fixed in 4.1, and this account is on 4.2."}
+{"id": "T049", "verdict": "found", "deciding": ["LOG-0764"], "why": "The customer's admin removed the void permission from Porto staff."}
+{"id": "T051", "verdict": "found", "deciding": ["CHG-21"], "why": "Fonts and styles moved to a host that the browser refuses."}
+{"id": "T055", "verdict": "found", "deciding": ["CHG-19"], "why": "Dashboard 10.0 dropped Safari 13, which this customer uses."}
+{"id": "T057", "verdict": "found", "deciding": ["LOG-0001", "LOG-0002", "LOG-0861"], "why": "Lyon's access token expires every 30 days and is not renewed."}
+{"id": "T062", "verdict": "found", "deciding": ["LOG-0949"], "why": "The customer's admin revoked the API key."}
+{"id": "T064", "verdict": "found", "deciding": ["LOG-0825"], "why": "Webhooks were turned off because the customer's certificate expired."}
+{"id": "T066", "verdict": "unknown", "deciding": [], "why": "No evidence. Renderer 4.3 went only to us-a, and this account is on eu-b."}
+{"id": "T067", "verdict": "found", "deciding": ["CHG-25"], "why": "The new certificate on the enterprise tracking gateway is not trusted."}
+{"id": "T072", "verdict": "found", "deciding": ["LOG-1005"], "why": "The shop platform cancelled access after a password change."}

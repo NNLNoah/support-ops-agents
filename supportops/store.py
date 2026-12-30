@@ -75,20 +75,24 @@ def check(decision, waiting_ids):
 
 
 def record(root, file):
-    """Save decisions, or save none of them if any is invalid."""
+    return append_checked(root, file, "triage.jsonl", {t["id"] for t in pending(root)}, check,
+                          ("id", "category", "priority", "escalate", "reason"))
+
+
+def append_checked(root, file, target, waiting_ids, check_one, fields):
+    """Save an agent's answers, or save none of them if any is invalid."""
     try:
         batch = json.loads(Path(file).read_text())
     except ValueError as error:
         raise StateError(f"not valid JSON: {error}") from error
     if not isinstance(batch, list) or not batch:
-        raise StateError("expected a non-empty JSON array of decisions")
-    waiting_ids = {t["id"] for t in pending(root)}
+        raise StateError("expected a non-empty JSON array")
+    waiting_ids = set(waiting_ids)
     for decision in batch:
-        check(decision, waiting_ids)
+        check_one(decision, waiting_ids)
         waiting_ids.discard(decision["id"])  # also catches the same id twice
     shift = current_shift(root)
-    fields = ("id", "category", "priority", "escalate", "reason")
-    with (root / "state/triage.jsonl").open("a") as out:
+    with (root / "state" / target).open("a") as out:
         for decision in batch:
             out.write(json.dumps({"shift": shift, **{f: decision[f] for f in fields}}) + "\n")
     return len(batch)
@@ -111,6 +115,14 @@ def write_report(root):
         cells = [d["id"], d["priority"], d["category"], "yes" if d["escalate"] else "",
                  by_id[d["id"]]["subject"], d["reason"]]
         lines.append("| " + " | ".join(c.replace("|", "\\|").replace("\n", " ") for c in cells) + " |")
+    found = [f for f in read_jsonl(root / "state/findings.jsonl") if f["shift"] == shift]
+    if found:
+        lines += ["", "## Investigations", "",
+                  "| Ticket | Cause | Evidence | Next step |", "|---|---|---|---|"]
+        for f in found:
+            cause = f["cause"] if f["verdict"] == "found" else f"Unknown. {f['cause']}"
+            cells = [f["id"], cause, ", ".join(f["evidence"]), f["next_step"]]
+            lines.append("| " + " | ".join(c.replace("|", "\\|").replace("\n", " ") for c in cells) + " |")
     path = root / f"state/reports/shift-{shift:02}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
@@ -128,6 +140,8 @@ def status(root):
 
 def reset(root):
     for path in [root / "state/shift.json", root / "state/triage.jsonl", root / "state/incoming.json",
-                 root / "state/pending.json",
+                 root / "state/pending.json", root / "state/findings.jsonl",
+                 root / "state/findings-incoming.json", root / "state/cases.json",
+                 *(root / "state/evidence").glob("*"),
                  *(root / "state/reports").glob("shift-*.md")]:
         path.unlink(missing_ok=True)
