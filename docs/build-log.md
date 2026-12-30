@@ -17,3 +17,21 @@ instead of `billing`.
 
 **Limits.** The same author wrote the tickets, the policy and the answer key, and the set is
 small. These scores show that the system works, not how it would do on real tickets.
+
+## Stage 2: daily schedule and more tickets
+
+**Schedule.** Runs started directly by the scheduled task could read the repo but not push
+to it. The daily task now wakes a session that starts a separate, clean session with the repo
+attached. Shift 1 was pushed that way.
+
+**Harder tickets.** Added 48 (T025 to T072), with several issues in one ticket, sums to work
+out, alarming words for minor problems and calm words for serious ones. Writing them exposed
+gaps in the policy, so it gained a "Special cases" section.
+
+**Result.** `evals/run.py`, 72 tickets, three runs each: category 213/216, priority 216/216,
+escalation 216/216. All three misses are T044, a question about invoice settings filed as
+`how_to` instead of `billing`. The policy does cover it. Not fixed yet.
+
+**What it means.** With clear rules, triage is close to its ceiling on this set. More tickets
+of this kind won't show much. The next stages, finding causes and writing replies, are harder
+to get right and to score.

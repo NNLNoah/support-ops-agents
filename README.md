@@ -22,6 +22,7 @@ Each scheduled run starts from a fresh copy of the repo, so `state/` is the team
 | `docs/triage-policy.md` | The customer's rules |
 | `supportops/` | State, validation, reports, publishing and scoring |
 | `evals/labels.jsonl` | The answer key, which agents must not read |
+| `evals/run.py` | Tests the triage prompt on every ticket |
 | `docs/build-log.md` | Results, failures and what changed |
 
 ## Commands
@@ -33,12 +34,16 @@ python3 -m supportops score     # compare decisions with the answer key
 python3 -m supportops reset     # clear state and start again
 ```
 
+To test a change to the prompt or policy, run `python3 evals/run.py`. It triages every ticket
+three times without touching `state/`, and it uses your Claude plan. Add `--batches 5,6` or
+`--repeat 1` for a smaller run.
+
 To run a shift, open Claude Code in this folder and type `/run-shift`. It pushes to `main`.
 
 ## Roadmap
 
 1. **Triage and scoring** (built)
-2. **Daily schedule**, plus a larger supply of tickets: the current set lasts four days
+2. **Daily schedule** (built), with 72 tickets in 12 shifts
 3. **Investigator agent** that searches product docs and logs for the cause
 4. **Reply writer and reviewer**: one drafts, the other can reject
 5. **Case study**: a results page and a short write-up for interviews

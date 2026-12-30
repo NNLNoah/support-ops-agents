@@ -12,9 +12,9 @@ COST = {
 }
 
 
-def score(root):
+def score(root, made=None):
     labels = {row["id"]: row for row in store.read_jsonl(root / "evals/labels.jsonl")}
-    made = store.decisions(root)
+    made = store.decisions(root) if made is None else made
     if not made:
         raise store.StateError("nothing to score yet")
     right = {"category": 0, "priority": 0, "escalate": 0}

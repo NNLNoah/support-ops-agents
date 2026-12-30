@@ -27,6 +27,15 @@ Its core tasks are creating labels, voiding labels and tracking parcels.
 Judge the facts, not the tone. Capital letters, "urgent" and the customer's plan
 do not raise priority. A polite "no rush" does not lower it.
 
+Special cases:
+
+- **Several issues in one ticket**: use the most serious one for category and priority.
+- **Repeated wrong charges**: add them up. Count only the wrong part of a bill.
+- **Workarounds**: one counts only if this customer can actually use it. A customer who
+  can still do the task another way is not blocked, so it is not an `outage`.
+- **Already cleared up**: a fault that has stopped is a `bug` at P3. Exposed data or
+  credentials stay P1, even after a fix.
+
 ## Escalate to a human
 
 Escalate if any of these is true:
