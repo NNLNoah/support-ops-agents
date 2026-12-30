@@ -1,1 +1,44 @@
-# support-ops-agents
+# Support ops agents
+
+A team of Claude agents that works a support queue on a daily schedule. The customer,
+Parcelwing, is fictional, and so are its tickets.
+
+## How a shift works
+
+1. Plain code releases the next batch of tickets and writes them to a file.
+2. The triage agent reads the tickets and the customer's policy. It sets a category and
+   priority, and decides whether a human is needed.
+3. Plain code checks the answers. If any is invalid, none are saved.
+4. Plain code writes a report, commits `state/` and pushes it to `main`.
+
+Each scheduled run starts from a fresh copy of the repo, so `state/` is the team's only memory.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `.claude/skills/run-shift/` | The steps the coordinating agent follows |
+| `.claude/agents/triage.md` | The triage agent's prompt |
+| `docs/triage-policy.md` | The customer's rules |
+| `supportops/` | State, validation, reports, publishing and scoring |
+| `evals/labels.jsonl` | The answer key, which agents must not read |
+| `docs/build-log.md` | Results, failures and what changed |
+
+## Commands
+
+```bash
+python3 -m unittest             # test the code
+python3 -m supportops status    # see progress
+python3 -m supportops score     # compare decisions with the answer key
+python3 -m supportops reset     # clear state and start again
+```
+
+To run a shift, open Claude Code in this folder and type `/run-shift`. It pushes to `main`.
+
+## Roadmap
+
+1. **Triage and scoring** (built)
+2. **Daily schedule**, plus a larger supply of tickets: the current set lasts four days
+3. **Investigator agent** that searches product docs and logs for the cause
+4. **Reply writer and reviewer**: one drafts, the other can reject
+5. **Case study**: a results page and a short write-up for interviews

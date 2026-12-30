@@ -1,0 +1,4 @@
+__pycache__/
+# Handed between agents during a shift; not needed by the next run.
+state/incoming.json
+state/pending.json

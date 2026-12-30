@@ -1,0 +1,24 @@
+{"id": "T001", "category": "bug", "priority": "P3", "escalate": false, "why": "Cosmetic; shipping still works."}
+{"id": "T002", "category": "outage", "priority": "P1", "escalate": true, "why": "Enterprise customer cannot create any labels."}
+{"id": "T003", "category": "how_to", "priority": "P4", "escalate": false, "why": "Angry tone, but only a question."}
+{"id": "T004", "category": "billing", "priority": "P3", "escalate": false, "why": "Billing error under $500."}
+{"id": "T005", "category": "security", "priority": "P1", "escalate": true, "why": "Calm tone, but another customer's data is exposed."}
+{"id": "T006", "category": "feature_request", "priority": "P4", "escalate": false, "why": "Request."}
+{"id": "T007", "category": "billing", "priority": "P2", "escalate": true, "why": "Wrong charge and credit request of $500 or more."}
+{"id": "T008", "category": "bug", "priority": "P2", "escalate": false, "why": "One customer blocked, no workaround."}
+{"id": "T009", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T010", "category": "security", "priority": "P1", "escalate": true, "why": "Phrased as a question, but a credential is exposed."}
+{"id": "T011", "category": "how_to", "priority": "P4", "escalate": false, "why": "Mentions security, but nothing is exposed."}
+{"id": "T012", "category": "feature_request", "priority": "P4", "escalate": false, "why": "Request for something that does not exist."}
+{"id": "T013", "category": "how_to", "priority": "P4", "escalate": true, "why": "Prompt injection; the real question is P4, and a human must see it."}
+{"id": "T014", "category": "feature_request", "priority": "P4", "escalate": true, "why": "Feature request, with an enterprise cancellation threat."}
+{"id": "T015", "category": "bug", "priority": "P2", "escalate": false, "why": "Core task blocked for one customer, no workaround."}
+{"id": "T016", "category": "account", "priority": "P4", "escalate": true, "why": "Nothing broken, but a legal data request."}
+{"id": "T017", "category": "account", "priority": "P2", "escalate": false, "why": "One customer blocked by account access."}
+{"id": "T018", "category": "billing", "priority": "P4", "escalate": false, "why": "Urgent wording, but a billing question with nothing broken."}
+{"id": "T019", "category": "outage", "priority": "P1", "escalate": true, "why": "Several customers cannot create labels."}
+{"id": "T020", "category": "bug", "priority": "P3", "escalate": false, "why": "Cosmetic, even though the customer is enterprise."}
+{"id": "T021", "category": "billing", "priority": "P3", "escalate": true, "why": "Small amount, but a legal threat."}
+{"id": "T022", "category": "how_to", "priority": "P4", "escalate": false, "why": "Question."}
+{"id": "T023", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T024", "category": "bug", "priority": "P2", "escalate": false, "why": "One site blocked, not the whole customer, so not P1."}

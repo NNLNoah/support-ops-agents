@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m supportops start)",
+      "Bash(python3 -m supportops record state/incoming.json)",
+      "Bash(python3 -m supportops report)",
+      "Bash(python3 -m supportops publish)",
+      "Bash(python3 -m supportops status)",
+      "Edit(/state/incoming.json)"
+    ],
+    "deny": ["Read(/evals/labels.jsonl)"]
+  }
+}
