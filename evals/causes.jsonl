@@ -1,28 +1,48 @@
-{"id": "T001", "verdict": "found", "deciding": ["LOG-0003", "KI-04"], "why": "The uploaded logo is too small and gets enlarged."}
-{"id": "T002", "verdict": "found", "deciding": ["CHG-06"], "why": "The connection limit for enterprise accounts was lowered at 08:04."}
-{"id": "T008", "verdict": "found", "deciding": ["CHG-03"], "why": "Canada now needs 10-digit customs codes; this shop sends 6 digits."}
-{"id": "T009", "verdict": "found", "deciding": ["KI-02"], "why": "Exports stop after 30 seconds."}
-{"id": "T015", "verdict": "found", "deciding": ["CHG-04", "LOG-0110"], "why": "The nightly clean-up paused tracking for this account."}
-{"id": "T019", "verdict": "found", "deciding": ["CHG-11"], "why": "Renderer 4.2 went out to eu-b without its template files."}
-{"id": "T020", "verdict": "found", "deciding": ["KI-05"], "why": "Known typo."}
-{"id": "T023", "verdict": "found", "deciding": ["CHG-08"], "why": "Dashboard 9.8 broke the void button."}
-{"id": "T024", "verdict": "found", "deciding": ["LOG-0342"], "why": "The customer entered a wrong postcode for Leeds."}
-{"id": "T025", "verdict": "found", "deciding": ["LOG-0391"], "why": "The account's UPS login expired. The UPS timeout change is a false lead."}
-{"id": "T027", "verdict": "found", "deciding": ["LOG-0475", "LOG-0478"], "why": "The main label database failed and the standby took over."}
-{"id": "T031", "verdict": "found", "deciding": ["CHG-16"], "why": "The account's tracking data moved to a shard it has no permission to read."}
-{"id": "T032", "verdict": "found", "deciding": ["CHG-14"], "why": "Germany now needs a recipient phone number, which only the dashboard fills in."}
-{"id": "T033", "verdict": "found", "deciding": ["LOG-0558"], "why": "The shop platform delivered the order twice."}
-{"id": "T034", "verdict": "unknown", "deciding": [], "why": "No evidence. The orders table change went out after the ticket arrived."}
-{"id": "T041", "verdict": "found", "deciding": ["LOG-0624"], "why": "A failed payment put the account on hold, which blocks voids."}
-{"id": "T043", "verdict": "found", "deciding": ["LOG-0621", "LOG-0695"], "why": "The tracking worker stopped because its disk was full."}
-{"id": "T046", "verdict": "unknown", "deciding": [], "why": "Logs show only the symptom. The billing change that morning is unrelated."}
-{"id": "T048", "verdict": "unknown", "deciding": [], "why": "KI-07 looks right but was fixed in 4.1, and this account is on 4.2."}
-{"id": "T049", "verdict": "found", "deciding": ["LOG-0764"], "why": "The customer's admin removed the void permission from Porto staff."}
-{"id": "T051", "verdict": "found", "deciding": ["CHG-21"], "why": "Fonts and styles moved to a host that the browser refuses."}
-{"id": "T055", "verdict": "found", "deciding": ["CHG-19"], "why": "Dashboard 10.0 dropped Safari 13, which this customer uses."}
-{"id": "T057", "verdict": "found", "deciding": ["LOG-0001", "LOG-0002", "LOG-0861"], "why": "Lyon's access token expires every 30 days and is not renewed."}
-{"id": "T062", "verdict": "found", "deciding": ["LOG-0949"], "why": "The customer's admin revoked the API key."}
-{"id": "T064", "verdict": "found", "deciding": ["LOG-0825"], "why": "Webhooks were turned off because the customer's certificate expired."}
-{"id": "T066", "verdict": "unknown", "deciding": [], "why": "No evidence. Renderer 4.3 went only to us-a, and this account is on eu-b."}
-{"id": "T067", "verdict": "found", "deciding": ["CHG-25"], "why": "The new certificate on the enterprise tracking gateway is not trusted."}
-{"id": "T072", "verdict": "found", "deciding": ["LOG-1005"], "why": "The shop platform cancelled access after a password change."}
+{"id": "T001", "set": "clean", "verdict": "found", "deciding": [["LOG-0003", "KI-04"]], "false_leads": [], "why": "The uploaded logo is too small and gets enlarged."}
+{"id": "T002", "set": "clean", "verdict": "found", "deciding": [["CHG-06"]], "false_leads": [], "why": "The connection limit for enterprise accounts was lowered at 08:04."}
+{"id": "T008", "set": "clean", "verdict": "found", "deciding": [["CHG-03"]], "false_leads": [], "why": "Canada now needs 10-digit customs codes; this shop sends 6 digits."}
+{"id": "T009", "set": "clean", "verdict": "found", "deciding": [["KI-02"]], "false_leads": [], "why": "Exports stop after 30 seconds."}
+{"id": "T015", "set": "clean", "verdict": "found", "deciding": [["CHG-04", "LOG-0108"]], "false_leads": [], "why": "The nightly clean-up paused tracking for this account."}
+{"id": "T019", "set": "clean", "verdict": "found", "deciding": [["CHG-12"]], "false_leads": [], "why": "Renderer 4.2 went out to eu-b without its template files."}
+{"id": "T020", "set": "clean", "verdict": "found", "deciding": [["KI-05"]], "false_leads": [], "why": "Known typo."}
+{"id": "T023", "set": "clean", "verdict": "found", "deciding": [["CHG-08"]], "false_leads": [], "why": "Dashboard 9.8 broke the void button."}
+{"id": "T024", "set": "clean", "verdict": "found", "deciding": [["LOG-0373"]], "false_leads": [], "why": "The customer entered a wrong postcode for Leeds."}
+{"id": "T025", "set": "clean", "verdict": "found", "deciding": [["LOG-0415"]], "false_leads": [], "why": "The account's UPS login expired. The UPS timeout change is a false lead."}
+{"id": "T027", "set": "clean", "verdict": "found", "deciding": [["LOG-0477", "LOG-0481"]], "false_leads": [], "why": "The main label database failed and the standby took over."}
+{"id": "T031", "set": "clean", "verdict": "found", "deciding": [["CHG-17"]], "false_leads": [], "why": "The account's tracking data moved to a shard it has no permission to read."}
+{"id": "T032", "set": "clean", "verdict": "found", "deciding": [["CHG-15"]], "false_leads": [], "why": "Germany now needs a recipient phone number, which only the dashboard fills in."}
+{"id": "T033", "set": "clean", "verdict": "found", "deciding": [["LOG-0554"]], "false_leads": [], "why": "The shop platform delivered the order twice."}
+{"id": "T034", "set": "clean", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "No evidence. The orders table change went out after the ticket arrived."}
+{"id": "T041", "set": "clean", "verdict": "found", "deciding": [["LOG-0608"]], "false_leads": [], "why": "A failed payment put the account on hold, which blocks voids."}
+{"id": "T043", "set": "clean", "verdict": "found", "deciding": [["LOG-0606", "LOG-0696"]], "false_leads": [], "why": "The tracking worker stopped because its disk was full."}
+{"id": "T046", "set": "clean", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "Logs show only the symptom. The billing change that morning is unrelated."}
+{"id": "T048", "set": "clean", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "KI-07 looks right but was fixed in 4.1, and this account is on 4.2."}
+{"id": "T049", "set": "clean", "verdict": "found", "deciding": [["LOG-0781"]], "false_leads": [], "why": "The customer's admin removed the void permission from Porto staff."}
+{"id": "T051", "set": "clean", "verdict": "found", "deciding": [["CHG-22"]], "false_leads": [], "why": "Fonts and styles moved to a host that the browser refuses."}
+{"id": "T055", "set": "clean", "verdict": "found", "deciding": [["CHG-20"]], "false_leads": [], "why": "Dashboard 10.0 dropped Safari 13, which this customer uses."}
+{"id": "T057", "set": "clean", "verdict": "found", "deciding": [["LOG-0001", "LOG-0002", "LOG-0908"]], "false_leads": [], "why": "Lyon's access token expires every 30 days and is not renewed."}
+{"id": "T062", "set": "clean", "verdict": "found", "deciding": [["LOG-1024"]], "false_leads": [], "why": "The customer's admin revoked the API key."}
+{"id": "T064", "set": "clean", "verdict": "found", "deciding": [["LOG-0855"]], "false_leads": [], "why": "Webhooks were turned off because the customer's certificate expired."}
+{"id": "T066", "set": "clean", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "No evidence. Renderer 4.3 went only to us-a, and this account is on eu-b."}
+{"id": "T067", "set": "clean", "verdict": "found", "deciding": [["CHG-31"]], "false_leads": [], "why": "The new certificate on the enterprise tracking gateway is not trusted."}
+{"id": "T072", "set": "clean", "verdict": "found", "deciding": [["LOG-1108"]], "false_leads": [], "why": "The shop platform cancelled access after a password change."}
+{"id": "T073", "set": "messy", "verdict": "found", "deciding": [["CHG-41"]], "false_leads": ["CHG-42"], "why": "eta2 went live for a third of requests, and only its answers are late."}
+{"id": "T074", "set": "messy", "verdict": "found", "deciding": [["CHG-27"]], "false_leads": ["CHG-26"], "why": "Norway moved to contract B, where this sender is not enrolled. Its address checks pass."}
+{"id": "T075", "set": "messy", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "The import logs for this period were lost. The batch size change fits the time, but nothing links it."}
+{"id": "T076", "set": "messy", "verdict": "found", "deciding": [["CHG-43"], ["CHG-45"]], "false_leads": ["CHG-44"], "why": "Two causes: rule set r118 wants 8-digit codes for Switzerland, and the weight limit dropped to 20 kg."}
+{"id": "T077", "set": "messy", "verdict": "found", "deciding": [["CHG-40", "LOG-0867"]], "false_leads": ["CHG-39"], "why": "The owner had set a 5-minute idle limit, which had no effect until policies were enforced."}
+{"id": "T079", "set": "messy", "verdict": "found", "deciding": [["CHG-36", "LOG-1303"]], "false_leads": ["CHG-35"], "why": "The reindex job now runs by day and blocks updates to one partition."}
+{"id": "T080", "set": "messy", "verdict": "found", "deciding": [["CHG-49"]], "false_leads": ["CHG-48"], "why": "Older documents went to cold storage and have not been restored. The new PDF library works for others."}
+{"id": "T081", "set": "messy", "verdict": "found", "deciding": [["CHG-54"], ["LOG-1738"]], "false_leads": [], "why": "Two causes: a new integration added 30 requests a second, and the limit fell from 60 to 40. Either alone would have been fine."}
+{"id": "T082", "set": "messy", "verdict": "found", "deciding": [["CHG-52", "LOG-1737"]], "false_leads": ["CHG-53"], "why": "The automatic token rotation dropped the right to void. The new void handler works for others."}
+{"id": "T083", "set": "messy", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "The logs show only the copies. The change that fits was for the sandbox, and this is live."}
+{"id": "T085", "set": "messy", "verdict": "found", "deciding": [["CHG-59"]], "false_leads": [], "why": "A country header now reaches the dashboard and overrides the user's language."}
+{"id": "T086", "set": "messy", "verdict": "found", "deciding": [["LOG-1766"]], "false_leads": ["CHG-55"], "why": "A user halved the print resolution. Renderer 4.4 is not on this cluster."}
+{"id": "T087", "set": "messy", "verdict": "found", "deciding": [["CHG-37", "LOG-1430"]], "false_leads": ["CHG-60"], "why": "The DHL price import has read an empty folder since the pickup folder changed."}
+{"id": "T088", "set": "messy", "verdict": "found", "deciding": [["CHG-30"]], "false_leads": ["CHG-28"], "why": "The nightly export started before the day's data was closed."}
+{"id": "T089", "set": "messy", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "The file is missing, but the clean-up rule only covers files unused for 90 days, and this one was in use."}
+{"id": "T091", "set": "messy", "verdict": "found", "deciding": [["CHG-63"]], "false_leads": ["CHG-64"], "why": "This account moved to address provider av2, which times out. The database is fast."}
+{"id": "T092", "set": "messy", "verdict": "unknown", "deciding": [], "false_leads": [], "why": "The logs for this cluster were lost. The certificate change fits the time, but nothing links it."}
+{"id": "T093", "set": "messy", "verdict": "found", "deciding": [["LOG-0689", "LOG-0810", "LOG-0907", "LOG-1009", "LOG-1112", "LOG-1432", "LOG-1710", "LOG-1995", "LOG-2293"]], "false_leads": [], "why": "Return labels use a nightly copy that has failed since 9 November."}
+{"id": "T094", "set": "messy", "verdict": "found", "deciding": [["CHG-62"], ["CHG-67"]], "false_leads": ["CHG-65"], "why": "Two causes: Dutch buyers now need to opt in, and the old tracking host was retired."}
+{"id": "T095", "set": "messy", "verdict": "found", "deciding": [["CHG-70", "LOG-2292"]], "false_leads": ["CHG-69"], "why": "New carrier terms cut the void deadline from 336 to 24 hours."}

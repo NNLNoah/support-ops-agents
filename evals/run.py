@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from supportops import investigations, scoring, store  # noqa: E402
 
 
-def ask(agent, batch):
+def ask(agent, batch, model=None):
     """Run one agent on one shift's tickets. Returns (answers, error)."""
     given = [t for t in store.tickets(ROOT) if t["batch"] == batch]
     if agent == "investigator":
@@ -41,7 +41,8 @@ def ask(agent, batch):
             (work / "state").mkdir()
             (work / "state/pending.json").write_text(json.dumps(given, indent=2))
         try:
-            done = subprocess.run(["claude", "-p", prompt, "--agent", agent], cwd=work,
+            done = subprocess.run(["claude", "-p", prompt, "--agent", agent,
+                                   *(["--model", model] if model else [])], cwd=work,
                                   capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=240)
         except subprocess.TimeoutExpired:
             return None, f"shift {batch}: timed out"
@@ -64,13 +65,14 @@ def main():
     parser.add_argument("--agent", choices=["triage", "investigator"], default="triage")
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--batches", help="comma-separated shift numbers; default all")
+    parser.add_argument("--model", help="override the agent's model, for example haiku")
     parser.add_argument("--verbose", action="store_true", help="also print every answer")
     args = parser.parse_args()
     batches = ([int(b) for b in args.batches.split(",")] if args.batches
                else sorted({t["batch"] for t in store.tickets(ROOT)}))
     answers, failed = [], []
     with ThreadPoolExecutor(8) as pool:
-        for made, error in pool.map(lambda b: ask(args.agent, b), batches * args.repeat):
+        for made, error in pool.map(lambda b: ask(args.agent, b, args.model), batches * args.repeat):
             if error:
                 failed.append(error)
             else:

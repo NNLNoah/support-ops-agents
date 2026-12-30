@@ -56,3 +56,31 @@ rehearsal of the full flow, against a throwaway repo, also scored perfectly.
 words, and the causes were written along with the tickets. A perfect score means the eval can't
 show improvement. Harder evidence would be missing logs, vague messages and two causes at once.
 Scoring checks which evidence is cited, not whether the explanation or next step is good.
+
+## Stage 3b: messier evidence
+
+**What changed.** Added 24 tickets (T073 to T096), 20 of them to investigate. Logs are terse
+codes, some are missing, several changes fit the same time, and three problems have two causes.
+Scoring now needs every cause, and citing a planted false lead counts as wrong.
+
+| Messy cases | First prompt | After one added sentence |
+|---|---|---|
+| Sonnet | 59/60 | 59/60 |
+| Haiku | 32/40 | 59/60 |
+
+**Why Haiku failed at first.** In seven of its eight misses it had the right cause, but also
+listed changes it had ruled out. The prompt never said what the evidence list was for. It now
+says that an engineer will read the list as "these are to blame".
+
+**Mistakes in the answer key.** Citing the Austrian translations for T085 was reasonable, so
+they are no longer a false lead. This explains two of Haiku's eight early misses and Sonnet's
+only one. T077 and T080 were labelled `bug`, but the policy makes them `account` and `billing`.
+
+**A gap in the design.** Only `bug` and `outage` tickets are investigated. T077 and T080 are
+technical faults in other categories, so no shift will look for their cause. Not fixed yet.
+
+**Weak spot.** In one of three runs, Sonnet blamed the storage clean-up for T089, although the
+file had been used that day and the rule only covers files unused for 90 days.
+
+**Limits.** The prompt was changed and tested on the same cases, so the "after" numbers are
+probably optimistic. New cases, written before looking at any results, would be a fairer test.

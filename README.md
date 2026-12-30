@@ -41,7 +41,7 @@ python3 -m supportops reset     # clear state and start again
 
 To test a change to the prompt or policy, run `python3 evals/run.py`. It triages every ticket
 three times without touching `state/`, and it uses your Claude plan. Add `--agent investigator`
-to test the investigator instead. Add `--batches 5,6` or
+to test the investigator instead, and `--model haiku` to compare models. Add `--batches 5,6` or
 `--repeat 1` for a smaller run.
 
 To run a shift, open Claude Code in this folder and type `/run-shift`. It pushes to `main`.
@@ -49,7 +49,7 @@ To run a shift, open Claude Code in this folder and type `/run-shift`. It pushes
 ## Roadmap
 
 1. **Triage and scoring** (built)
-2. **Daily schedule** (built), with 72 tickets in 12 shifts
+2. **Daily schedule** (built), with 96 tickets in 16 shifts
 3. **Investigator agent** (built)
 4. **Reply writer and reviewer**: one drafts, the other can reject
 5. **Case study**: a results page and a short write-up for interviews

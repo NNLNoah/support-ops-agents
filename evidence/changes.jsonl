@@ -8,19 +8,66 @@
 {"id": "CHG-08", "time": "2026-11-04 17:20", "service": "dashboard", "change": "9.8: label action buttons moved to a new shared component"}
 {"id": "CHG-09", "time": "2026-11-04 18:00", "service": "labels-api", "change": "Voids are now written to the audit log"}
 {"id": "CHG-10", "time": "2026-11-05 09:10", "service": "carrier-gateway", "change": "UPS request timeout raised from 10 to 20 seconds"}
-{"id": "CHG-11", "time": "2026-11-05 13:52", "service": "labels-renderer", "change": "4.2 rolled out to cluster eu-b"}
-{"id": "CHG-12", "time": "2026-11-05 14:00", "service": "billing", "change": "Nightly invoice job moved to a larger machine"}
-{"id": "CHG-13", "time": "2026-11-05 16:05", "service": "labels-renderer", "change": "4.2 template files restored on cluster eu-b"}
-{"id": "CHG-14", "time": "2026-11-06 14:00", "service": "labels-api", "change": "recipient.phone is now required for Germany. The dashboard fills in the shop's own number when it is empty"}
-{"id": "CHG-15", "time": "2026-11-06 19:00", "service": "carrier-gateway", "change": "DHL rate table updated"}
-{"id": "CHG-16", "time": "2026-11-06 21:30", "service": "tracking", "change": "Tracking data for account A1031 moved to storage shard 7"}
-{"id": "CHG-17", "time": "2026-11-07 11:15", "service": "dashboard", "change": "9.9: orders table rewritten, column and sort settings reset on load"}
-{"id": "CHG-18", "time": "2026-11-08 13:00", "service": "labels-api", "change": "Void deadline shown in API responses"}
-{"id": "CHG-19", "time": "2026-11-09 08:00", "service": "dashboard", "change": "10.0: stops supporting Safari 13 and older"}
-{"id": "CHG-20", "time": "2026-11-09 10:00", "service": "billing", "change": "Export of paid invoices is faster"}
-{"id": "CHG-21", "time": "2026-11-10 07:30", "service": "dashboard", "change": "Fonts and styles now load from static.parcelwing.example instead of the main site"}
-{"id": "CHG-22", "time": "2026-11-10 09:00", "service": "accounts", "change": "Password reset emails have a new template"}
-{"id": "CHG-23", "time": "2026-11-11 15:00", "service": "webhooks", "change": "Retry delay raised from 1 to 5 minutes"}
-{"id": "CHG-24", "time": "2026-11-12 07:00", "service": "labels-renderer", "change": "4.3 with new barcode library rolled out to cluster us-a only"}
-{"id": "CHG-25", "time": "2026-11-13 05:50", "service": "tracking", "change": "Certificate replaced on the enterprise tracking gateway"}
-{"id": "CHG-26", "time": "2026-11-13 06:10", "service": "dashboard", "change": "10.1: faster order search"}
+{"id": "CHG-11", "time": "2026-11-05 11:30", "service": "labels-api", "change": "return address read from nightly copy"}
+{"id": "CHG-12", "time": "2026-11-05 13:52", "service": "labels-renderer", "change": "4.2 rolled out to cluster eu-b"}
+{"id": "CHG-13", "time": "2026-11-05 14:00", "service": "billing", "change": "Nightly invoice job moved to a larger machine"}
+{"id": "CHG-14", "time": "2026-11-05 16:05", "service": "labels-renderer", "change": "4.2 template files restored on cluster eu-b"}
+{"id": "CHG-15", "time": "2026-11-06 14:00", "service": "labels-api", "change": "recipient.phone is now required for Germany. The dashboard fills in the shop's own number when it is empty"}
+{"id": "CHG-16", "time": "2026-11-06 19:00", "service": "carrier-gateway", "change": "DHL rate table updated"}
+{"id": "CHG-17", "time": "2026-11-06 21:30", "service": "tracking", "change": "Tracking data for account A1031 moved to storage shard 7"}
+{"id": "CHG-18", "time": "2026-11-07 11:15", "service": "dashboard", "change": "9.9: orders table rewritten, column and sort settings reset on load"}
+{"id": "CHG-19", "time": "2026-11-08 13:00", "service": "labels-api", "change": "Void deadline shown in API responses"}
+{"id": "CHG-20", "time": "2026-11-09 08:00", "service": "dashboard", "change": "10.0: stops supporting Safari 13 and older"}
+{"id": "CHG-21", "time": "2026-11-09 10:00", "service": "billing", "change": "Export of paid invoices is faster"}
+{"id": "CHG-22", "time": "2026-11-10 07:30", "service": "dashboard", "change": "Fonts and styles now load from static.parcelwing.example instead of the main site"}
+{"id": "CHG-23", "time": "2026-11-10 09:00", "service": "accounts", "change": "Password reset emails have a new template"}
+{"id": "CHG-24", "time": "2026-11-11 15:00", "service": "webhooks", "change": "Retry delay raised from 1 to 5 minutes"}
+{"id": "CHG-25", "time": "2026-11-12 07:00", "service": "labels-renderer", "change": "4.3 with new barcode library rolled out to cluster us-a only"}
+{"id": "CHG-26", "time": "2026-11-12 09:00", "service": "labels-api", "change": "refactor of address checks (#4412)"}
+{"id": "CHG-27", "time": "2026-11-12 09:30", "service": "carrier-gateway", "change": "NO traffic moved to contract B"}
+{"id": "CHG-28", "time": "2026-11-12 11:00", "service": "exports", "change": "new column order"}
+{"id": "CHG-29", "time": "2026-11-12 12:00", "service": "dashboard", "change": "small text fixes"}
+{"id": "CHG-30", "time": "2026-11-12 16:00", "service": "exports", "change": "nightly start 03:00 -> 00:30"}
+{"id": "CHG-31", "time": "2026-11-13 05:50", "service": "tracking", "change": "Certificate replaced on the enterprise tracking gateway"}
+{"id": "CHG-32", "time": "2026-11-13 06:10", "service": "dashboard", "change": "10.1: faster order search"}
+{"id": "CHG-33", "time": "2026-11-13 10:15", "service": "webhooks", "change": "log format changed"}
+{"id": "CHG-34", "time": "2026-11-13 11:00", "service": "order-import", "change": "batch size 50 -> 200"}
+{"id": "CHG-35", "time": "2026-11-13 12:30", "service": "carrier-gateway", "change": "tracking poll interval 10 -> 12 min"}
+{"id": "CHG-36", "time": "2026-11-13 13:50", "service": "tracking", "change": "maintenance jobs moved from 02:00 to 14:00"}
+{"id": "CHG-37", "time": "2026-11-13 15:00", "service": "carrier-gateway", "change": "DHL file pickup uses new folder"}
+{"id": "CHG-38", "time": "2026-11-13 16:20", "service": "billing", "change": "tax table for 2027 added, not active"}
+{"id": "CHG-39", "time": "2026-11-13 18:00", "service": "accounts", "change": "session store moved to new cache nodes"}
+{"id": "CHG-40", "time": "2026-11-13 18:30", "service": "accounts", "change": "org_policy values now enforced"}
+{"id": "CHG-41", "time": "2026-11-13 19:10", "service": "carrier-gateway", "change": "eta2 switched on for 33% of requests"}
+{"id": "CHG-42", "time": "2026-11-13 19:40", "service": "carrier-gateway", "change": "rate cache kept for 60 min, was 5"}
+{"id": "CHG-43", "time": "2026-11-13 20:00", "service": "labels-api", "change": "rule set r118 live"}
+{"id": "CHG-44", "time": "2026-11-13 20:30", "service": "labels-db", "change": "index rebuild"}
+{"id": "CHG-45", "time": "2026-11-13 21:00", "service": "carrier-gateway", "change": "service limits synced from carrier file"}
+{"id": "CHG-46", "time": "2026-11-14 08:00", "service": "notifications", "change": "footer link updated"}
+{"id": "CHG-47", "time": "2026-11-14 09:00", "service": "webhooks", "change": "sandbox: shorter window for spotting repeats"}
+{"id": "CHG-48", "time": "2026-11-14 10:00", "service": "billing", "change": "pdf library 5.1 -> 6.0"}
+{"id": "CHG-49", "time": "2026-11-14 11:00", "service": "billing", "change": "older documents moved to cold tier"}
+{"id": "CHG-50", "time": "2026-11-14 13:00", "service": "dashboard", "change": "10.2: spelling fixes (KI-05)"}
+{"id": "CHG-51", "time": "2026-11-14 15:00", "service": "exports", "change": "nightly start back to 03:00"}
+{"id": "CHG-52", "time": "2026-11-14 16:00", "service": "accounts", "change": "token rotation template edited"}
+{"id": "CHG-53", "time": "2026-11-14 18:00", "service": "labels-api", "change": "void endpoint moved to v3 handler"}
+{"id": "CHG-54", "time": "2026-11-14 22:00", "service": "labels-api", "change": "plan limits tidied: growth 60 -> 40 rps"}
+{"id": "CHG-55", "time": "2026-11-15 07:00", "service": "labels-renderer", "change": "4.4 on us-a, narrower margins around barcodes"}
+{"id": "CHG-56", "time": "2026-11-15 09:30", "service": "tracking", "change": "dependency updates"}
+{"id": "CHG-57", "time": "2026-11-15 12:00", "service": "storage", "change": "files unused for 90 days are now deleted"}
+{"id": "CHG-58", "time": "2026-11-15 14:00", "service": "exports", "change": "log format changed"}
+{"id": "CHG-59", "time": "2026-11-15 20:00", "service": "edge", "change": "country header passed on to all services"}
+{"id": "CHG-60", "time": "2026-11-16 05:00", "service": "dashboard", "change": "price preview redesign"}
+{"id": "CHG-61", "time": "2026-11-16 06:20", "service": "dashboard", "change": "new Austrian translations"}
+{"id": "CHG-62", "time": "2026-11-16 09:00", "service": "notifications", "change": "NL: opt-in needed"}
+{"id": "CHG-63", "time": "2026-11-16 10:00", "service": "labels-api", "change": "address provider av1 -> av2, accounts ending 0-4"}
+{"id": "CHG-64", "time": "2026-11-16 10:05", "service": "labels-db", "change": "index rebuild"}
+{"id": "CHG-65", "time": "2026-11-16 11:00", "service": "notifications", "change": "new mail template"}
+{"id": "CHG-66", "time": "2026-11-16 12:00", "service": "accounts", "change": "invite email reworded"}
+{"id": "CHG-67", "time": "2026-11-16 13:00", "service": "edge", "change": "old host names retired"}
+{"id": "CHG-68", "time": "2026-11-16 15:30", "service": "billing", "change": "dependency updates"}
+{"id": "CHG-69", "time": "2026-11-16 17:00", "service": "labels-api", "change": "void audit fields added"}
+{"id": "CHG-70", "time": "2026-11-16 22:00", "service": "carrier-gateway", "change": "carrier terms v31 loaded"}
+{"id": "CHG-71", "time": "2026-11-17 06:30", "service": "dashboard", "change": "small text fixes"}
+{"id": "CHG-72", "time": "2026-11-17 07:45", "service": "labels-renderer", "change": "4.5 on us-a"}
+{"id": "CHG-73", "time": "2026-11-17 07:50", "service": "labels-api", "change": "certificate bundle refreshed on all clusters"}

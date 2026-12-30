@@ -101,15 +101,25 @@ class SupportOpsTest(unittest.TestCase):
         cases = store.tickets(self.root)
         check = investigations.checker(self.root, cases)
         for row in store.read_jsonl(self.root / "evals/causes.jsonl"):
-            for evidence in row["deciding"] or [None]:
-                check(self.finding(row["id"], verdict=row["verdict"], evidence=[evidence] if evidence else []),
-                      {row["id"]})
+            for group in row["deciding"] or [[]]:
+                for evidence in group or [None]:
+                    check(self.finding(row["id"], verdict=row["verdict"], evidence=[evidence] if evidence else []),
+                          {row["id"]})
 
     def test_wrong_cause_costs_more_than_unknown(self):
         wrong = scoring.score_findings(self.root, [self.finding("T002")])
         unknown = scoring.score_findings(self.root, [self.finding("T002", verdict="unknown", evidence=[])])
         self.assertGreater(wrong["cost"], unknown["cost"])
         self.assertGreater(unknown["cost"], 0)
+
+    def test_two_cause_cases_need_both_and_false_leads_fail(self):
+        row = next(r for r in store.read_jsonl(self.root / "evals/causes.jsonl")
+                   if len(r["deciding"]) == 2 and r["false_leads"])
+        both = [group[0] for group in row["deciding"]]
+        cost = lambda cited: scoring.score_findings(self.root, [self.finding(row["id"], evidence=cited)])["cost"]
+        self.assertEqual(cost(both), 0)
+        self.assertGreater(cost(both[:1]), 0)
+        self.assertGreater(cost(both + row["false_leads"]), cost(both[:1]))
 
     def test_publish_pushes_state_only_and_refuses_when_behind(self):
         def git(*args, cwd=self.root):

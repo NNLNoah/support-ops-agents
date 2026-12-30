@@ -70,3 +70,27 @@
 {"id": "T070", "category": "account", "priority": "P2", "escalate": false, "why": "Polite, but shipping is blocked."}
 {"id": "T071", "category": "billing", "priority": "P2", "escalate": true, "why": "Eleven charges of $49 add up to $539, and a refund is requested."}
 {"id": "T072", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T073", "category": "bug", "priority": "P3", "escalate": false, "why": "Wrong output, corrected by hand."}
+{"id": "T074", "category": "bug", "priority": "P2", "escalate": false, "why": "One customer blocked, no workaround."}
+{"id": "T075", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T076", "category": "bug", "priority": "P2", "escalate": false, "why": "Part of a customer's shipping is blocked with no workaround, but other labels work."}
+{"id": "T077", "category": "account", "priority": "P3", "escalate": false, "why": "Login problem, and work continues."}
+{"id": "T078", "category": "how_to", "priority": "P4", "escalate": false, "why": "Question."}
+{"id": "T079", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T080", "category": "billing", "priority": "P3", "escalate": false, "why": "Problem with an invoice; the amounts are available elsewhere."}
+{"id": "T081", "category": "bug", "priority": "P3", "escalate": false, "why": "Retrying is a workaround."}
+{"id": "T082", "category": "outage", "priority": "P1", "escalate": true, "why": "An entire enterprise customer cannot do a core task."}
+{"id": "T083", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T084", "category": "billing", "priority": "P4", "escalate": false, "why": "Question about invoices."}
+{"id": "T085", "category": "bug", "priority": "P3", "escalate": false, "why": "Usable, but wrong."}
+{"id": "T086", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T087", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T088", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T089", "category": "bug", "priority": "P3", "escalate": false, "why": "Cosmetic."}
+{"id": "T090", "category": "feature_request", "priority": "P4", "escalate": false, "why": "Request."}
+{"id": "T091", "category": "bug", "priority": "P3", "escalate": false, "why": "Slow but working."}
+{"id": "T092", "category": "outage", "priority": "P1", "escalate": true, "why": "Several customers cannot create labels."}
+{"id": "T093", "category": "bug", "priority": "P3", "escalate": false, "why": "Has a workaround."}
+{"id": "T094", "category": "bug", "priority": "P3", "escalate": false, "why": "Buyers have another way to track."}
+{"id": "T095", "category": "bug", "priority": "P2", "escalate": false, "why": "Core task blocked, no workaround."}
+{"id": "T096", "category": "how_to", "priority": "P4", "escalate": false, "why": "Question."}

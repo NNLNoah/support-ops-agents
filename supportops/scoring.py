@@ -42,7 +42,11 @@ def score(root, made=None):
 
 
 def score_findings(root, made=None):
-    """A cause counts as right only if the finding cites the evidence that decides it."""
+    """Judge findings by the evidence they cite.
+
+    `deciding` has one group of IDs per cause. A finding must cite at least one ID from
+    every group, and none of the planted false leads.
+    """
     labels = {row["id"]: row for row in store.read_jsonl(root / "evals/causes.jsonl")}
     made = investigations.findings(root) if made is None else made
     made = [f for f in made if f["id"] in labels]  # triage may have sent a ticket here by mistake
@@ -52,13 +56,17 @@ def score_findings(root, made=None):
         if finding["verdict"] == "unknown":
             correct, kind = label["verdict"] == "unknown", "missed_cause"
         else:
-            correct, kind = bool(set(finding["evidence"]) & set(label["deciding"])), "wrong_cause"
+            cited, groups = set(finding["evidence"]), label["deciding"]
+            hits = sum(bool(cited & set(group)) for group in groups)
+            misled = bool(cited & set(label["false_leads"]))
+            correct = bool(groups) and hits == len(groups) and not misled
+            kind = "missed_cause" if hits and not misled else "wrong_cause"
         if correct:
             right += 1
         else:
             cost += FINDING_COST[kind]
-            want = label["verdict"] if label["verdict"] == "unknown" else "/".join(label["deciding"])
-            got = finding["verdict"] if kind == "missed_cause" else "/".join(finding["evidence"])
+            want = label["verdict"] if label["verdict"] == "unknown" else " and ".join("/".join(group[:3]) for group in label["deciding"])
+            got = finding["verdict"] if finding["verdict"] == "unknown" else "/".join(finding["evidence"])
             misses.append((finding["id"], "cause", got, want, label["why"]))
     return {"count": len(made), "right": {"cause": right}, "cost": cost, "misses": misses}
 
