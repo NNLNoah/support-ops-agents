@@ -1,0 +1,6 @@
+{"shift": 1, "id": "T001", "category": "bug", "priority": "P3", "escalate": false, "reason": "Logo prints blurry but labels scan fine and ship, so it is cosmetic with a working result."}
+{"shift": 1, "id": "T002", "category": "outage", "priority": "P1", "escalate": true, "reason": "An enterprise customer cannot create labels at any of its four warehouses, which makes it an outage and P1."}
+{"shift": 1, "id": "T003", "category": "how_to", "priority": "P4", "escalate": false, "reason": "The customer asks where to change the return address, which is a question about an existing feature and nothing is broken; the angry tone does not change that."}
+{"shift": 1, "id": "T004", "category": "billing", "priority": "P3", "escalate": false, "reason": "Two $49 charges on the same date is a wrong charge under $500, so P3, and no refund of $500 or more is requested."}
+{"shift": 1, "id": "T005", "category": "security", "priority": "P1", "escalate": true, "reason": "Another shop's buyers' names and addresses are visible on the customer's tracking page, which is exposed customer data and therefore P1; the polite no-rush wording does not lower it."}
+{"shift": 1, "id": "T006", "category": "feature_request", "priority": "P4", "escalate": false, "reason": "The customer asks for a dashboard dark theme, which does not exist yet, and nothing is broken."}
