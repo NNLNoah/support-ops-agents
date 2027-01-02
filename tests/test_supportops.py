@@ -138,6 +138,8 @@ class SupportOpsTest(unittest.TestCase):
             changed.write("\n")
         publish.publish(self.root)
         self.assertEqual(git("show", "--name-only", "--format=", "main", cwd=remote).split(), ["state/shift.json"])
+        self.assertEqual(git("log", "-1", "--format=%(trailers:key=Co-authored-by)", "main", cwd=remote).strip(),
+                         publish.CO_AUTHOR)
 
         git("clone", "-q", str(remote), str(other))
         git("-c", "user.name=o", "-c", "user.email=o@example.com", "-c", "commit.gpgsign=false",

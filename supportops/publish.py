@@ -4,6 +4,8 @@ import subprocess
 from . import store
 
 BRANCH = "main"
+# The project owner, credited on every shift. This is GitHub's private no-reply address.
+CO_AUTHOR = "Co-authored-by: Noah Nemes-Lauzier <144702910+NNLNoah@users.noreply.github.com>"
 
 
 def git(root, *args):
@@ -21,6 +23,7 @@ def publish(root):
     """
     git(root, "add", "--", "state")
     if git(root, "status", "--porcelain", "--", "state"):
-        git(root, "commit", "-m", f"Shift {store.current_shift(root)} results", "--", "state")
+        git(root, "commit", "-m", f"Shift {store.current_shift(root)} results",
+            "-m", CO_AUTHOR, "--", "state")
     git(root, "push", "origin", f"HEAD:{BRANCH}")
     return git(root, "rev-parse", "--short", "HEAD")
